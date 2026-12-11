@@ -1,8 +1,8 @@
 [
   {
     "repo": "ArgusAI",
-    "message": "feat(ai-engine): add live pose estimation pipeline",
-    "hash": "a473db3"
+    "message": "readme.md for backend prototype",
+    "hash": "a6c4e3e"
   },
   {
     "repo": "TorchFoundry",
