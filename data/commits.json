@@ -1,8 +1,13 @@
 [
   {
     "repo": "ArgusAI",
-    "message": "readme.md for backend prototype",
-    "hash": "a6c4e3e"
+    "message": "Merge pull request #3 from lorik440/feature/argus-settings-design",
+    "hash": "5c3d1c9"
+  },
+  {
+    "repo": "theatre-ticket-booking",
+    "message": "Initial commit",
+    "hash": "98d8e5c"
   },
   {
     "repo": "TorchFoundry",
@@ -18,10 +23,5 @@
     "repo": "DockApp",
     "message": "updated app ranking system",
     "hash": "6a762bc"
-  },
-  {
-    "repo": "GestureNet",
-    "message": "reorganized the folder structure and added a README.md",
-    "hash": "1c21cfb"
   }
 ]
