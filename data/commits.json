@@ -1,13 +1,13 @@
 [
   {
-    "repo": "ATRIA-2.0",
-    "message": "Initial commit",
-    "hash": "402ea29"
-  },
-  {
     "repo": "theatre-ticket-booking",
     "message": "Initial commit",
     "hash": "98d8e5c"
+  },
+  {
+    "repo": "ATRIA-2.0",
+    "message": "Initial commit",
+    "hash": "402ea29"
   },
   {
     "repo": "ArgusAI",
