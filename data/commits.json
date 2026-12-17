@@ -1,5 +1,10 @@
 [
   {
+    "repo": "ATRIA-2.0",
+    "message": "Initial commit",
+    "hash": "402ea29"
+  },
+  {
     "repo": "theatre-ticket-booking",
     "message": "Initial commit",
     "hash": "98d8e5c"
@@ -18,10 +23,5 @@
     "repo": "Code.HP",
     "message": "chore: remove unused electronmon dependency",
     "hash": "51aa917"
-  },
-  {
-    "repo": "DockApp",
-    "message": "updated app ranking system",
-    "hash": "6a762bc"
   }
 ]

@@ -29,11 +29,11 @@
   <text x="28" y="484" font-size="13" fill="#6DEBAA">database   <tspan fill="#C8FFE0">sql server  supabase</tspan></text>
   <text x="28" y="506" font-size="13" fill="#6DEBAA">ml         <tspan fill="#C8FFE0">pytorch  computer vision</tspan></text>
   <text x="28" y="556" font-size="13" fill="#3AA374">lorik@lorik-os:~$  <tspan fill="#8EFFC6">git log --oneline -5</tspan></text>
-  <text x="28" y="578" font-size="13" fill="#6DEBAA">98d8e5c  <tspan fill="#C8FFE0">theatre-ticket-booking: Initial commit</tspan></text>
-  <text x="28" y="600" font-size="13" fill="#6DEBAA">5c3d1c9  <tspan fill="#C8FFE0">argusai: Merge pull request #3 from lorik440/feature/argus-settings-design</tspan></text>
-  <text x="28" y="622" font-size="13" fill="#6DEBAA">8d6f73a  <tspan fill="#C8FFE0">torchfoundry: updated version</tspan></text>
-  <text x="28" y="644" font-size="13" fill="#6DEBAA">51aa917  <tspan fill="#C8FFE0">code.hp: chore: remove unused electronmon dependency</tspan></text>
-  <text x="28" y="666" font-size="13" fill="#6DEBAA">6a762bc  <tspan fill="#C8FFE0">dockapp: updated app ranking system</tspan></text>
+  <text x="28" y="578" font-size="13" fill="#6DEBAA">402ea29  <tspan fill="#C8FFE0">atria-2.0: Initial commit</tspan></text>
+  <text x="28" y="600" font-size="13" fill="#6DEBAA">98d8e5c  <tspan fill="#C8FFE0">theatre-ticket-booking: Initial commit</tspan></text>
+  <text x="28" y="622" font-size="13" fill="#6DEBAA">5c3d1c9  <tspan fill="#C8FFE0">argusai: Merge pull request #3 from lorik440/feature/argus-settings-design</tspan></text>
+  <text x="28" y="644" font-size="13" fill="#6DEBAA">8d6f73a  <tspan fill="#C8FFE0">torchfoundry: updated version</tspan></text>
+  <text x="28" y="666" font-size="13" fill="#6DEBAA">51aa917  <tspan fill="#C8FFE0">code.hp: chore: remove unused electronmon dependency</tspan></text>
   <text x="28" y="716" font-size="13" fill="#3AA374">lorik@lorik-os:~$</text>
   <rect x="198" y="702" width="9" height="15" fill="#27FF9C">
     <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
