@@ -1,5 +1,10 @@
 [
   {
+    "repo": "ArgusAI",
+    "message": "Merge pull request #3 from lorik440/feature/argus-settings-design",
+    "hash": "5c3d1c9"
+  },
+  {
     "repo": "theatre-ticket-booking",
     "message": "Initial commit",
     "hash": "98d8e5c"
@@ -8,11 +13,6 @@
     "repo": "ATRIA-2.0",
     "message": "Initial commit",
     "hash": "402ea29"
-  },
-  {
-    "repo": "ArgusAI",
-    "message": "Merge pull request #3 from lorik440/feature/argus-settings-design",
-    "hash": "5c3d1c9"
   },
   {
     "repo": "TorchFoundry",
