@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * build-svg.js
- * Reads data/ files + about.txt and writes lorik-os.svg.
+ * Reads public/data/ files + public/about.txt and writes lorik-os.svg.
  *
  * No live API calls happen here. The dynamic data (commits.json, gh-stats.json)
  * is kept fresh on separate schedules by scripts/fetch-gitlog.js and
@@ -266,17 +266,17 @@ ${svg}</svg>
 // ── main ──────────────────────────────────────────────────────────────────────
 
 async function main() {
-  const identity = readJSON('data/identity.json');
-  const projects = readJSON('data/projects.json');
-  const skills   = readJSON('data/skills.json');
-  const about    = readText('about.txt').split('\n').filter(l => l.trim()).slice(0, 4);
+  const identity = readJSON('public/data/identity.json');
+  const projects = readJSON('public/data/projects.json');
+  const skills   = readJSON('public/data/skills.json');
+  const about    = readText('public/about.txt').split('\n').filter(l => l.trim()).slice(0, 4);
 
   // Dynamic data, kept fresh by the scheduled workflows — no live API here.
   // Missing files fall back to empty/zero so a first run never crashes.
   let ghStats = {};
-  try { ghStats = readJSON('data/gh-stats.json'); } catch {}
+  try { ghStats = readJSON('public/data/gh-stats.json'); } catch {}
   let commits = [];
-  try { commits = readJSON('data/commits.json') || []; } catch {}
+  try { commits = readJSON('public/data/commits.json') || []; } catch {}
 
   const gh = {
     publicRepos:  ghStats.publicRepos ?? 0,

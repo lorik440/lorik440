@@ -2,7 +2,7 @@
 /**
  * fetch-gitlog.js
  * Fetches the latest commit from the user's most recently pushed non-fork repos
- * and writes data/commits.json (array of {repo, message, hash}).
+ * and writes public/data/commits.json (array of {repo, message, hash}).
  *
  * Run by .github/workflows/build-gitlog.yml every 5 min. Uses GITHUB_TOKEN if
  * present for a higher rate limit; works unauthenticated on public data.
@@ -11,7 +11,7 @@ const fs   = require('fs');
 const path = require('path');
 const https = require('https');
 
-const identity = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'identity.json'), 'utf8'));
+const identity = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'identity.json'), 'utf8'));
 const username = identity.username || 'lorik440';
 const token = process.env.GITHUB_TOKEN || '';
 
@@ -62,7 +62,7 @@ async function main() {
     });
   }
 
-  const out = path.join(__dirname, '..', 'data', 'commits.json');
+  const out = path.join(__dirname, '..', 'public', 'data', 'commits.json');
   fs.writeFileSync(out, JSON.stringify(recent, null, 2) + '\n', 'utf8');
   console.log('Wrote', out);
   console.log(JSON.stringify(recent, null, 2));

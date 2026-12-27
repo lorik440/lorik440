@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * fetch-gh-stats.js
- * Fetches public GitHub stats for the profile user and writes data/gh-stats.json
+ * Fetches public GitHub stats for the profile user and writes public/data/gh-stats.json
  * ({publicRepos, followers, following, joined, stars, languages}).
  *
  * Run by .github/workflows/build-daily.yml (daily). Uses GITHUB_TOKEN if present
@@ -11,7 +11,7 @@ const fs   = require('fs');
 const path = require('path');
 const https = require('https');
 
-const identity = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'identity.json'), 'utf8'));
+const identity = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'identity.json'), 'utf8'));
 const username = identity.username || 'lorik440';
 const token = process.env.GITHUB_TOKEN || '';
 
@@ -57,7 +57,7 @@ async function main() {
     languages,
   };
 
-  const out = path.join(__dirname, '..', 'data', 'gh-stats.json');
+  const out = path.join(__dirname, '..', 'public', 'data', 'gh-stats.json');
   fs.writeFileSync(out, JSON.stringify(stats, null, 2) + '\n', 'utf8');
   console.log('Wrote', out);
   console.log(JSON.stringify(stats, null, 2));

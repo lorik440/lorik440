@@ -7,7 +7,7 @@ const byId = (id) => document.getElementById(id);
     };
 
     async function loadJson(file, fallback) {
-      const response = await fetch(`../data/${file}`);
+      const response = await fetch(`./data/${file}`);
       if (!response.ok) {
         if (fallback !== undefined) return fallback;
         throw new Error(`Could not load ${file}`);
@@ -103,7 +103,7 @@ const byId = (id) => document.getElementById(id);
           loadJson('skills.json'),
           loadJson('gh-stats.json', {}),
           loadJson('commits.json', []),
-          fetch('../about.txt'),
+          fetch('./about.txt'),
         ]);
         if (!aboutResponse.ok) throw new Error('Could not load about.txt');
         byId('name').textContent = identity.name;
