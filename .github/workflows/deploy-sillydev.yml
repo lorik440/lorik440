@@ -16,7 +16,6 @@ jobs:
       - name: Sign GitHub push payload
         env:
           SILLYDEV_WEBHOOK_SECRET: ${{ secrets.SILLYDEV_WEBHOOK_SECRET }}
-          EVENT_PATH: ${{ github.event_path }}
           RUNNER_TEMP: ${{ runner.temp }}
         run: |
           python3 - <<'PY'
@@ -29,7 +28,11 @@ jobs:
           if not secret:
               raise SystemExit("Add the SillyDev webhook secret to GitHub Actions as SILLYDEV_WEBHOOK_SECRET.")
 
-          body = Path(os.environ["EVENT_PATH"]).read_bytes()
+          event_path = Path(os.environ["GITHUB_EVENT_PATH"])
+          if not event_path.is_file():
+              raise SystemExit(f"GitHub event payload is missing: {event_path}")
+
+          body = event_path.read_bytes()
           signature = hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
           payload_path = Path(os.environ["RUNNER_TEMP"]) / "sillydev-push-payload.json"
           payload_path.write_bytes(body)
