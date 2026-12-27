@@ -7,11 +7,15 @@
   "languages": [
     {
       "name": "Python",
-      "pct": 85
+      "pct": 67
+    },
+    {
+      "name": "PHP",
+      "pct": 21
     },
     {
       "name": "JavaScript",
-      "pct": 15
+      "pct": 12
     },
     {
       "name": "C#",
