@@ -19,6 +19,7 @@ const byId = (id) => document.getElementById(id);
       const lines = raw.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
       const copy = lines.filter((line) => !/^`?(STATUS|BUILDS|GIT PUSH):/.test(line)).map((line) => line.replace(/^`|`$/g, '').replace(/^>\s*/, ''));
       byId('about-copy').replaceChildren(...copy.map((line) => make('p', '', line)));
+      byId('intro').textContent = copy.find((line) => !/^INITIALIZING\b/i.test(line)) || copy[0] || '';
       const statuses = lines.map((line) => line.replace(/^`|`$/g, '')).filter((line) => /^(STATUS|BUILDS|GIT PUSH):/.test(line));
       byId('status-row').replaceChildren(...statuses.map((line) => {
         const [label, value] = line.split(/:\s*/, 2);
@@ -121,4 +122,70 @@ const byId = (id) => document.getElementById(id);
       }
     }
 
+    function setupFlickerToggle() {
+      const shell = document.querySelector('.shell');
+      const button = byId('flicker-toggle');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let enabled = !reducedMotion;
+
+      function update() {
+        shell.classList.toggle('flicker-off', !enabled);
+        byId('flicker-state').textContent = enabled ? 'ON' : 'OFF';
+        button.setAttribute('aria-pressed', String(enabled));
+      }
+
+      button.disabled = reducedMotion;
+      if (reducedMotion) button.title = 'Disabled by your reduced-motion setting';
+      button.addEventListener('click', () => {
+        if (reducedMotion) return;
+        enabled = !enabled;
+        update();
+      });
+      update();
+    }
+
+    function setupHardwareControls() {
+      const shell = document.querySelector('.shell');
+      const gain = byId('phosphor-gain');
+      const gainValue = byId('phosphor-value');
+      const knob = byId('phosphor-knob');
+      const scanlines = byId('scanline-depth');
+      const scanlineValue = byId('scanline-value');
+
+      function updateGain() {
+        gainValue.value = `${gain.value}%`;
+        shell.style.setProperty('--phosphor-intensity', String(Number(gain.value) / 100));
+        knob.style.transform = `rotate(${-135 + Number(gain.value) * 2.7}deg)`;
+      }
+
+      function updateScanlines() {
+        scanlineValue.value = `${scanlines.value}%`;
+        shell.style.setProperty('--scanline-depth', String(Number(scanlines.value) / 100));
+      }
+
+      gain.addEventListener('input', updateGain);
+      scanlines.addEventListener('input', updateScanlines);
+      updateGain();
+      updateScanlines();
+
+      const checkButton = byId('signal-check');
+      const computer = byId('computer');
+      const readout = byId('signal-readout');
+      const status = byId('control-status');
+      checkButton.addEventListener('click', () => {
+        checkButton.disabled = true;
+        computer.classList.add('signal-checking');
+        readout.textContent = 'SWEEPING 440 nm';
+        status.textContent = 'SCANNING DISPLAY';
+        window.setTimeout(() => {
+          computer.classList.remove('signal-checking');
+          readout.textContent = 'SIGNAL LOCKED';
+          status.textContent = 'ALL CIRCUITS NOMINAL';
+          checkButton.disabled = false;
+        }, 1400);
+      });
+    }
+
+    setupFlickerToggle();
+    setupHardwareControls();
     init();

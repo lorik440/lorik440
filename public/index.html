@@ -6,11 +6,25 @@
   <meta name="theme-color" content="#030806">
   <meta name="description" content="Lorik Bajrami — software developer building desktop software and exploring machine learning.">
   <title>Lorik Bajrami — developer portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="shell">
+  <div class="computer" id="computer">
+    <header class="machine-header">
+      <span class="machine-id">LORIK SYSTEMS <b>CRT-440</b></span>
+      <span class="machine-purpose">PERSONAL EXPLORATION TERMINAL</span>
+      <span class="machine-led"><i></i> LIFE SUPPORT // NOMINAL</span>
+    </header>
+
+    <div class="computer-layout">
+      <section class="screen-bay" aria-label="Portfolio screen">
+        <div class="bezel-label"><span>PHOSPHOR DISPLAY // UNIT 01</span><span>CAUTION: HIGH VOLTAGE</span></div>
+        <div class="shell">
     <header class="topbar">
+      <div class="boot-label">[<b>V</b> PORTFOLIO]</div>
       <a class="brand" href="#home"><span>~/</span> lorik440</a>
       <nav aria-label="Main navigation">
         <a href="#about">about</a>
@@ -18,18 +32,19 @@
         <a href="#stack">stack</a>
         <a href="#activity">activity</a>
       </nav>
+      <div class="boot-status">SECURE PROFILE <span class="text-pulse" aria-hidden="true">●</span></div>
     </header>
 
     <main>
       <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="phosphor-wall" aria-hidden="true">
-          <span>l<br>10<br>ϟ<br>01<br>11<br>∷<br>10<br>01<br>ϟ<br>11<br>10<br>01<br>∷<br>01<br>10<br>ϟ<br>11<br>01<br>10<br>∷</span>
-          <span>10<br>0<br>11<br>ϟ<br>01<br>10<br>∷<br>11<br>01<br>ϟ<br>10<br>01<br>11<br>∷<br>10<br>01<br>ϟ<br>11<br>10<br>01</span>
-          <span>ϟ<br>01<br>10<br>11<br>01<br>∷<br>10<br>ϟ<br>01<br>11<br>10<br>01<br>∷<br>ϟ<br>10<br>01<br>11<br>01<br>10<br>∷</span>
-          <span>11<br>01<br>∷<br>r0<br>ϟ<br>01<br>11<br>10<br>∷<br>01<br>ϟ<br>10<br>11<br>01<br>∷<br>10<br>01<br>ϟ<br>11<br>10</span>
-          <span>01<br>ϟ<br>10<br>01<br>∷<br>i1<br>10<br>01<br>ϟ<br>11<br>01<br>∷<br>10<br>01<br>11<br>ϟ<br>10<br>01<br>∷<br>11</span>
-          <span>10<br>11<br>01<br>ϟ<br>∷<br>10<br>0k<br>ϟ<br>11<br>10<br>∷<br>01<br>10<br>11<br>ϟ<br>01<br>∷<br>10<br>01<br>11</span>
-          <span>∷<br>01<br>10<br>ϟ<br>11<br>01<br>10<br>∷<br>ϟ<br>01<br>11<br>10<br>01<br>∷<br>10<br>ϟ<br>01<br>11<br>10<br>01</span>
+          <span>01<br>10<br>11<br>00<br>01<br>10<br>01<br>11<br>10<br>00<br>01<br>11<br>10<br>01<br>00<br>11</span>
+          <span>10<br>01<br>00<br>11<br>10<br>01<br>11<br>00<br>10<br>11<br>01<br>10<br>00<br>01<br>11<br>10</span>
+          <span>11<br>00<br>01<br>10<br>11<br>01<br>00<br>10<br>01<br>11<br>10<br>00<br>01<br>10<br>11<br>01</span>
+          <span>00<br>11<br>10<br>01<br>00<br>10<br>11<br>01<br>10<br>00<br>11<br>01<br>10<br>11<br>01<br>00</span>
+          <span>01<br>11<br>10<br>00<br>10<br>01<br>11<br>00<br>01<br>10<br>11<br>01<br>00<br>10<br>01<br>11</span>
+          <span>10<br>00<br>11<br>01<br>10<br>11<br>00<br>01<br>11<br>10<br>01<br>00<br>10<br>01<br>11<br>00</span>
+          <span>11<br>01<br>10<br>00<br>01<br>11<br>10<br>00<br>11<br>01<br>10<br>11<br>00<br>01<br>10<br>11</span>
         </div>
         <div>
           <div class="eyebrow">software developer <span aria-hidden="true">/</span> github.com/lorik440</div>
@@ -42,7 +57,7 @@
           </div>
         </div>
         <aside class="terminal" aria-label="GitHub profile summary">
-          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">profile.status</span></div>
+          <div class="terminal-bar"><span>[<b>V</b> PROFILE]</span><span class="terminal-title">SECURE BOOT <span class="text-pulse" aria-hidden="true">●</span></span></div>
           <div class="terminal-body">
             <div class="terminal-line"><span class="terminal-key">user</span><span class="terminal-value">lorik440</span></div>
             <div class="terminal-line"><span class="terminal-key">location</span><span class="terminal-value">github.com</span></div>
@@ -83,6 +98,48 @@
     </main>
 
     <footer class="footer"><span>lorik@lorik-os:~$ <span class="footer-command">echo "thanks for stopping by"</span></span><a href="https://github.com/lorik440/lorik440/blob/main/lorik-os.svg">view SVG profile ↗</a></footer>
+        </div>
+        <div class="bezel-footer"><span>ANALOG VIEWPORT</span><span>440 nm // GREEN PHOSPHOR</span></div>
+      </section>
+
+      <aside class="control-deck" aria-label="Computer controls">
+        <i class="deck-fastener fastener-a" aria-hidden="true"></i>
+        <i class="deck-fastener fastener-b" aria-hidden="true"></i>
+        <i class="deck-fastener fastener-c" aria-hidden="true"></i>
+        <i class="deck-fastener fastener-d" aria-hidden="true"></i>
+        <div class="deck-heading"><span>CONTROL DECK</span><small>EXTERNAL I/O</small></div>
+        <div class="deck-status"><i class="deck-light"></i><span id="control-status">ALL CIRCUITS NOMINAL</span></div>
+
+        <section class="hardware-control">
+          <div class="control-title"><label for="flicker-toggle">CRT OSCILLATOR</label><span>01</span></div>
+          <button class="hardware-switch" id="flicker-toggle" type="button" aria-pressed="true">
+            <span class="switch-track"><i></i></span><span>FLICKER <b id="flicker-state">ON</b></span>
+          </button>
+        </section>
+
+        <section class="hardware-control">
+          <div class="control-title"><label for="phosphor-gain">PHOSPHOR GAIN</label><output id="phosphor-value" for="phosphor-gain">62%</output></div>
+          <div class="rotary-control">
+            <div class="rotary-knob" id="phosphor-knob" aria-hidden="true"></div>
+            <input class="dial-control" id="phosphor-gain" type="range" min="0" max="100" value="62" aria-label="Phosphor wall intensity">
+          </div>
+          <div class="control-scale"><span>DIM</span><span>BRIGHT</span></div>
+        </section>
+
+        <section class="hardware-control">
+          <div class="control-title"><label for="scanline-depth">SCANLINE DEPTH</label><output id="scanline-value" for="scanline-depth">20%</output></div>
+          <input class="slider-control" id="scanline-depth" type="range" min="0" max="45" value="20" aria-label="Scanline strength">
+          <div class="control-scale"><span>SOFT</span><span>HEAVY</span></div>
+        </section>
+
+        <div class="deck-divider"></div>
+        <button class="diagnostic-button" id="signal-check" type="button"><span>RUN SIGNAL CHECK</span><b>▶</b></button>
+        <div class="scope-display" aria-live="polite"><span>TELEMETRY</span><b id="signal-readout">SIGNAL LOCKED</b><i></i></div>
+        <div class="deck-serial">XENO-INTERFACE / REV 04<br>DO NOT ADJUST THE GREEN WIRE</div>
+      </aside>
+    </div>
+
+    <footer class="machine-footer"><span>LRK-440 / HOME SYSTEMS</span><span>MADE FOR CURIOUS ORGANISMS</span><span>POWER DRAW: VERY SMALL</span></footer>
   </div>
 
   <script src="./script.js" defer></script>
