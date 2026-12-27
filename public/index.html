@@ -1,13 +1,90 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lorikworks</title>
-<style>body{font:18px/1.6 system-ui,sans-serif;max-width:640px;margin:15vh auto;padding:0 24px;color:#1d1b22}code{background:#f1eef8;padding:2px 6px;border-radius:6px}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030806">
+  <meta name="description" content="Lorik Bajrami — software developer building desktop software and exploring machine learning.">
+  <title>Lorik Bajrami — developer portfolio</title>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<h1>lorikworks is live</h1>
-<img src="../lorik-os.svg" width="100">
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#home"><span>~/</span> lorik440</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">about</a>
+        <a href="#projects">projects</a>
+        <a href="#stack">stack</a>
+        <a href="#activity">activity</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="phosphor-wall" aria-hidden="true">
+          <span>01<br>10<br>ϟ<br>01<br>11<br>∷<br>10<br>01<br>ϟ<br>11<br>10<br>01<br>∷<br>01<br>10<br>ϟ<br>11<br>01<br>10<br>∷</span>
+          <span>10<br>01<br>11<br>ϟ<br>01<br>10<br>∷<br>11<br>01<br>ϟ<br>10<br>01<br>11<br>∷<br>10<br>01<br>ϟ<br>11<br>10<br>01</span>
+          <span>ϟ<br>01<br>10<br>11<br>01<br>∷<br>10<br>ϟ<br>01<br>11<br>10<br>01<br>∷<br>ϟ<br>10<br>01<br>11<br>01<br>10<br>∷</span>
+          <span>11<br>01<br>∷<br>10<br>ϟ<br>01<br>11<br>10<br>∷<br>01<br>ϟ<br>10<br>11<br>01<br>∷<br>10<br>01<br>ϟ<br>11<br>10</span>
+          <span>01<br>ϟ<br>10<br>01<br>∷<br>11<br>10<br>01<br>ϟ<br>11<br>01<br>∷<br>10<br>01<br>11<br>ϟ<br>10<br>01<br>∷<br>11</span>
+          <span>10<br>11<br>01<br>ϟ<br>∷<br>10<br>01<br>ϟ<br>11<br>10<br>∷<br>01<br>10<br>11<br>ϟ<br>01<br>∷<br>10<br>01<br>11</span>
+          <span>∷<br>01<br>10<br>ϟ<br>11<br>01<br>10<br>∷<br>ϟ<br>01<br>11<br>10<br>01<br>∷<br>10<br>ϟ<br>01<br>11<br>10<br>01</span>
+        </div>
+        <div>
+          <div class="eyebrow">software developer <span aria-hidden="true">/</span> github.com/lorik440</div>
+          <h1 id="hero-title"><span class="prompt" aria-hidden="true">&gt; </span><span id="name">Lorik Bajrami</span></h1>
+          <p class="tagline" id="tagline">software dev · python, javascript, c#</p>
+          <p class="intro" id="intro">Loading profile…</p>
+          <div class="actions">
+            <a class="button primary" href="#projects">$ view_projects <span aria-hidden="true">↘</span></a>
+            <a class="button" href="https://github.com/lorik440" target="_blank" rel="noreferrer">github.com/lorik440 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="terminal" aria-label="GitHub profile summary">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">profile.status</span></div>
+          <div class="terminal-body">
+            <div class="terminal-line"><span class="terminal-key">user</span><span class="terminal-value">lorik440</span></div>
+            <div class="terminal-line"><span class="terminal-key">location</span><span class="terminal-value">github.com</span></div>
+            <div class="terminal-line"><span class="terminal-key">status</span><span class="terminal-value online">● online</span></div>
+            <div class="terminal-line"><span class="terminal-key">joined</span><span class="terminal-value" id="joined">—</span></div>
+            <div class="terminal-line"><span class="terminal-key">latest commit</span><span class="terminal-value" id="latest-hash">loading</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="section-heading"><div><div class="section-kicker">01 / whoami</div><h2 id="about-title">A little about me</h2></div><span class="section-index">about.txt</span></div>
+        <div class="about-copy" id="about-copy"><p class="loading">Loading about.txt…</p></div>
+        <div class="status-row" id="status-row"></div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading"><div><div class="section-kicker">02 / ls projects</div><h2 id="projects-title">Things I’ve built</h2></div><span class="section-index" id="project-count">projects/</span></div>
+        <div class="project-grid" id="project-grid"><p class="loading">Loading projects…</p></div>
+      </section>
+
+      <section class="section" id="stack" aria-labelledby="stack-title">
+        <div class="section-heading"><div><div class="section-kicker">03 / cat skills.txt</div><h2 id="stack-title">Tools in my toolbox</h2></div><span class="section-index">stack.json</span></div>
+        <div class="lower-grid">
+          <div id="skill-groups"><p class="loading">Loading skills…</p></div>
+          <div>
+            <div class="section-kicker snapshot-heading">github snapshot</div>
+            <div class="stats-grid" id="stats-grid"><p class="loading">Loading stats…</p></div>
+            <div class="languages" id="languages"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="activity" aria-labelledby="activity-title">
+        <div class="section-heading"><div><div class="section-kicker">04 / git log</div><h2 id="activity-title">Recent activity</h2></div><a class="section-index" href="https://github.com/lorik440" target="_blank" rel="noreferrer">view github ↗</a></div>
+        <ul class="activity" id="activity-list"><li class="loading">Loading recent commits…</li></ul>
+      </section>
+    </main>
+
+    <footer class="footer"><span>lorik@lorik-os:~$ <span class="footer-command">echo "thanks for stopping by"</span></span><a href="../lorik-os.svg">view SVG profile ↗</a></footer>
+  </div>
+
+  <script src="./script.js" defer></script>
 </body>
 </html>

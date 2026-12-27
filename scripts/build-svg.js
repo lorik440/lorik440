@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * build-svg.js
- * Reads data/ files + about.txt and writes public/lorik-os.svg.
+ * Reads data/ files + about.txt and writes lorik-os.svg.
  *
  * No live API calls happen here. The dynamic data (commits.json, gh-stats.json)
  * is kept fresh on separate schedules by scripts/fetch-gitlog.js and
@@ -289,7 +289,7 @@ async function main() {
   };
 
   const svg = buildSVG({ identity, projects, skills, aboutLines: about, gh });
-  const out = path.join(__dirname, '..', 'public', 'lorik-os.svg');
+  const out = path.join(__dirname, '..', 'lorik-os.svg');
   fs.writeFileSync(out, svg, 'utf8');
   console.log('Written:', out, `(${svg.length} bytes)`);
 }

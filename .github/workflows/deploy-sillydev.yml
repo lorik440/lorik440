@@ -1,0 +1,50 @@
+name: Deploy to Silly Development
+
+on:
+  push:
+
+permissions: {}
+
+concurrency:
+  group: sillydev-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sign GitHub push payload
+        env:
+          SILLYDEV_WEBHOOK_SECRET: ${{ secrets.SILLYDEV_WEBHOOK_SECRET }}
+          EVENT_PATH: ${{ github.event_path }}
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import hmac
+          import os
+          from pathlib import Path
+
+          secret = os.environ["SILLYDEV_WEBHOOK_SECRET"]
+          if not secret:
+              raise SystemExit("Add the SillyDev webhook secret to GitHub Actions as SILLYDEV_WEBHOOK_SECRET.")
+
+          body = Path(os.environ["EVENT_PATH"]).read_bytes()
+          signature = hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
+          payload_path = Path(os.environ["RUNNER_TEMP"]) / "sillydev-push-payload.json"
+          payload_path.write_bytes(body)
+          Path(os.environ["RUNNER_TEMP"], "sillydev-signature.txt").write_text(signature)
+          PY
+
+      - name: Send push event to Silly Development
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+          DELIVERY_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          curl --fail-with-body --show-error --silent --request POST \
+            "https://sillydev.co.uk/panel/api/websites/a6d936f8-9316-45f9-9580-3ce1e41a888a/webhook" \
+            --header "Content-Type: application/json" \
+            --header "X-GitHub-Event: push" \
+            --header "X-GitHub-Delivery: ${DELIVERY_ID}" \
+            --header "X-Hub-Signature-256: sha256=$(cat "$RUNNER_TEMP/sillydev-signature.txt")" \
+            --data-binary "@$RUNNER_TEMP/sillydev-push-payload.json"

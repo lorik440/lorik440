@@ -1,6 +1,6 @@
 name: Build static SVG
 
-# Rebuild public/lorik-os.svg when a hand-edited data file or the build script changes.
+# Rebuild lorik-os.svg when profile data changes.
 # Triggered by your own pushes (not by the bot's data commits, which use
 # GITHUB_TOKEN and don't fire workflow runs).
 on:
@@ -37,6 +37,6 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/lorik-os.svg
+          git add lorik-os.svg
           git diff --cached --quiet || git commit -m "auto: rebuild lorik-os.svg [skip ci]"
           git push
